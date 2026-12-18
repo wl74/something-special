@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fffaf0">
   <title>A Christmas Surprise</title>
   <style>
     :root {
@@ -90,6 +89,7 @@
       display: inline-flex;
       align-items: center;
       gap: 12px;
+      margin-bottom: 24px;
       color: var(--green);
       font: 700 1rem/1.4 system-ui, sans-serif;
       text-decoration: none;
@@ -118,11 +118,56 @@
       border-radius: 999px;
     }
 
+    details { text-align: left; }
+
+    summary {
+      width: fit-content;
+      margin: 0 auto;
+      padding: 13px 22px;
+      color: white;
+      background: var(--green);
+      border-radius: 999px;
+      cursor: pointer;
+      font: 700 1rem system-ui, sans-serif;
+      list-style: none;
+      transition: transform .2s, background .2s;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary:hover {
+      transform: translateY(-3px);
+      background: var(--red);
+    }
+
+    .letter {
+      margin-top: 24px;
+      padding: 22px;
+      background: white;
+      border-left: 4px solid var(--red);
+      border-radius: 12px;
+      line-height: 1.8;
+      animation: appear .35s ease-out;
+    }
+
+    .letter .continue-link {
+      display: flex;
+      width: fit-content;
+      margin: 22px auto 0;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .signoff { color: var(--red); font-style: italic; }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
       }
     }
   </style>
@@ -136,10 +181,21 @@
       My favorite part of this season is getting to share it with you.
       I made you a little something...
     </p>
-    <a class="continue-link" href="letter.html">
-      <span class="arrow" aria-hidden="true">→</span>
-      <span>Continue to your letter</span>
-    </a>
+
+    <details>
+      <summary>Open your little note 💌</summary>
+      <div class="letter">
+        <p>
+          [Write your message here—maybe a favorite memory, what you love
+          about her, or something you’re looking forward to together.]
+        </p>
+        <p class="signoff">All my love, [Your Name] ❤️</p>
+        <a class="continue-link" href="letter.html">
+          <span class="arrow" aria-hidden="true">→</span>
+          <span>Continue to your letter</span>
+        </a>
+      </div>
+    </details>
   </main>
 </body>
 </html>
