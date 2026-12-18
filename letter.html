@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6e8e7">
+  <title>A Letter for You</title>
+  <style>
+    :root {
+      --paper: #fffdf9;
+      --rose: #a84758;
+      --rose-dark: #843746;
+      --green: #355b4c;
+      --ink: #413735;
+      --muted: #766b66;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-width: 320px;
+      margin: 0;
+      padding: clamp(24px, 6vw, 64px) 16px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at top, rgb(255 255 255 / 75%), transparent 58%),
+        #f6e8e7;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .document {
+      width: min(100%, 790px);
+      margin: 0 auto;
+      padding: clamp(28px, 8vw, 76px);
+      border: 1px solid #eee2d5;
+      border-radius: 8px;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent 2.05rem,
+          rgb(168 71 88 / 5%) 2.05rem,
+          rgb(168 71 88 / 5%) calc(2.05rem + 1px)
+        ),
+        var(--paper);
+      box-shadow: 0 18px 55px rgb(75 42 46 / 12%);
+    }
+    header {
+      margin-bottom: 38px;
+      text-align: center;
+    }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--green);
+      font: 700 .78rem/1.5 system-ui, sans-serif;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      color: var(--rose-dark);
+      font-size: clamp(2rem, 7vw, 3rem);
+    }
+    .date {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .letter-copy {
+      font-size: clamp(1.05rem, 2.8vw, 1.2rem);
+      line-height: 1.9;
+    }
+    .letter-copy p { margin: 0 0 1.35em; }
+    .salutation {
+      color: var(--rose-dark);
+      font-size: 1.2em;
+      font-style: italic;
+    }
+    .photo {
+      float: right;
+      width: 40%;
+      max-width: 255px;
+      margin: .25rem 0 1rem 1.35rem;
+      padding: 10px 10px 12px;
+      transform: rotate(1deg);
+      border: 1px solid #e8dfd8;
+      background: white;
+      box-shadow: 0 8px 22px rgb(65 55 53 / 13%);
+    }
+    .photo-left {
+      float: left;
+      margin: .25rem 1.35rem 1rem 0;
+      transform: rotate(-1deg);
+    }
+    .photo-placeholder {
+      display: grid;
+      min-height: 150px;
+      place-items: center;
+      padding: 16px;
+      color: var(--rose-dark);
+      background: linear-gradient(145deg, #f8e7e5, #e6eee6);
+      text-align: center;
+      font: 600 .9rem/1.45 system-ui, sans-serif;
+    }
+    .photo-placeholder span {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1.8rem;
+    }
+    figcaption {
+      padding-top: 9px;
+      color: var(--muted);
+      font-size: .88rem;
+      font-style: italic;
+      line-height: 1.4;
+      text-align: center;
+    }
+    .photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: cover;
+    }
+    .signoff {
+      color: var(--rose-dark);
+      font-size: 1.1em;
+      font-style: italic;
+    }
+    .back-link {
+      display: block;
+      width: fit-content;
+      margin: 28px auto 0;
+      color: var(--green);
+      font: 700 .95rem system-ui, sans-serif;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+    a:focus-visible {
+      outline: 3px solid var(--rose);
+      outline-offset: 4px;
+    }
+    @media (max-width: 520px) {
+      .photo {
+        width: 44%;
+        margin-left: 1rem;
+      }
+      .photo-left {
+        margin-right: 1rem;
+        margin-left: 0;
+      }
+      .photo-placeholder { min-height: 125px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="document">
+    <header>
+      <p class="eyebrow">A note for my favorite person</p>
+      <h1>My Christmas letter to you</h1>
+      <p class="date">December 25</p>
+    </header>
+    <article class="letter-copy">
+      <p class="salutation">My dearest [Her Name],</p>
+      <p>
+        [Start your letter here. Tell her why you wanted to make this, and
+        what you love most about sharing this season with her.]
+      </p>
+      <figure class="photo">
+        <div class="photo-placeholder" role="img" aria-label="Placeholder for a favorite photo">
+          <div><span aria-hidden="true">📷</span>Your photo goes here</div>
+        </div>
+        <figcaption>[Add a little caption for this memory]</figcaption>
+      </figure>
+      <p>
+        [Write about the memory in this photo. What happened that day? What
+        little detail still makes you smile? The words will flow around the
+        photo, just like a picture in a document.]
+      </p>
+      <p>
+        [Keep going with another thing you appreciate about her, a moment
+        you want to remember, or something you look forward to doing
+        together.]
+      </p>
+      <figure class="photo photo-left">
+        <div class="photo-placeholder" role="img" aria-label="Placeholder for another favorite photo">
+          <div><span aria-hidden="true">✨</span>Add another special photo</div>
+        </div>
+        <figcaption>[An inside joke, a caption, or the date]</figcaption>
+      </figure>
+      <p>
+        [Add another part of your letter here. As she scrolls, the text
+        continues alongside and beneath each photo.]
+      </p>
+      <p>
+        [Finish with what you hope she carries with her after reading this.
+        Keep it personal and in your own words.]
+      </p>
+      <p class="signoff">Merry Christmas. I love you so much,<br>[Your Name] ❤️</p>
+    </article>
+  </main>
+  <a class="back-link" href="index.html">← Back to the beginning</a>
+</body>
+</html>
